@@ -76,7 +76,7 @@ for (const signal of ['SIGTERM', 'SIGINT'] as const) {
 				}
 			)
 			// the last reports are sent before the process ends
-			.then((code) => errors.flush().then(() => process.exit(code)));
+			.then((code) => errors.flush().finally(() => process.exit(code)));
 	});
 }
 
