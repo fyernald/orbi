@@ -41,12 +41,6 @@ const nextResetOf = (usage: AiUsage | undefined) =>
 		.filter((value): value is string => Boolean(value))
 		.sort()[0];
 
-// asks for the usage again; call it after anything that used the AI
-export function useRefreshUsage() {
-	const queryClient = useQueryClient();
-	return () => void queryClient.invalidateQueries({ queryKey: usageKey });
-}
-
 // why no AI request can be sent right now, or null
 export function useUsageBlock(): string | null {
 	const { data } = useAiUsage();
