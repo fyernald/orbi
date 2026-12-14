@@ -11,13 +11,13 @@
 		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
-		"chart.js": "4.6.1",
-		"d3": "7.9.0",
+		"chart.js": "4.6.3",
+		"d3": "7.9.2",
 		"p5": "1.11.13"
 	},
 	"devDependencies": {
 		"@orbi/shared": "workspace:*",
-		"acorn": "8.19.0",
+		"acorn": "8.19.2",
 		"tsup": "^9.0.0"
 	}
 }
