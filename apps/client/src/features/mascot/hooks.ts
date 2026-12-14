@@ -72,10 +72,9 @@ export function useDismissTip() {
 	return useMutation({
 		mutationFn: (tipId: TipId) => api.post('/profile/tips', profile, { tipId }),
 		onMutate: (tipId) =>
-			changeAtOnce<string[]>(queryClient, dismissedTipsKey, (current = []) => [
-				...current,
-				tipId,
-			]),
+			changeAtOnce<string[]>(queryClient, dismissedTipsKey, (current = []) =>
+				current.includes(tipId) ? current : [...current, tipId]
+			),
 		onError: (_error, _tipId, context) => context?.undo(),
 		onSuccess: (saved) =>
 			queryClient.setQueryData(dismissedTipsKey, saved.dismissedTips),
