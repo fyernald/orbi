@@ -1,7 +1,6 @@
 'use client';
 
 import type { MessageAttachment, TutorRequestInput } from '@orbi/shared';
-import { RotateCcw, X } from 'lucide-react';
 import {
 	useCallback,
 	useEffect,
@@ -11,7 +10,6 @@ import {
 	type ReactNode,
 } from 'react';
 import { OrbiMark } from '@/components/brand/orbi-mark';
-import { Button } from '@/components/ui/button';
 import { useMascotReaction } from '@/features/mascot/use-mascot-reaction';
 import { useUsageBlock } from '@/features/usage/hooks';
 import {
@@ -31,10 +29,12 @@ import {
 	type ComposerPreset,
 } from '../note-composer';
 import { ChatMessage } from './chat-message';
+import { ChatNotice } from './chat-notice';
 import { ChatStatusAnnouncer } from './chat-status';
 import { ChatThread } from './chat-thread';
 import { EarlierMessages } from './earlier-messages';
 import { FollowUps } from './follow-ups';
+import { NoReplyYet } from './no-reply-yet';
 import { ReplyError } from './reply-error';
 import { Thinking } from './thinking';
 
@@ -273,21 +273,8 @@ export function TutorChat({
 							onRetry={chat.retry}
 						/>
 					)}
-					{/* the reply was cut off before it began, for example by a reload */}
 					{!busy && !chat.error && last?.role === 'user' && (
-						<p className="flex items-center gap-2 pl-9 text-sm text-muted-foreground">
-							No reply yet.
-							<Button
-								type="button"
-								variant="ghost"
-								size="sm"
-								onClick={chat.retry}
-								className="h-7 rounded-md px-2"
-							>
-								<RotateCcw />
-								Try again
-							</Button>
-						</p>
+						<NoReplyYet onRetry={chat.retry} />
 					)}
 				</ChatThread>
 			)}
@@ -298,20 +285,7 @@ export function TutorChat({
 			<div className="shrink-0 px-4 pb-4">
 				<div className="mx-auto flex w-full max-w-chat flex-col gap-2">
 					{notice && (
-						<div
-							role="status"
-							className="flex items-start gap-2 rounded-xl bg-tone-amber px-3.5 py-2.5 text-sm text-tone-amber-foreground"
-						>
-							<p className="min-w-0 flex-1">{notice}</p>
-							<button
-								type="button"
-								onClick={() => setNotice(null)}
-								aria-label="Dismiss"
-								className="rounded-md p-0.5 hover:bg-tone-amber-foreground/10"
-							>
-								<X className="size-4" />
-							</button>
-						</div>
+						<ChatNotice message={notice} onDismiss={() => setNotice(null)} />
 					)}
 					<NoteComposer
 						topics={topics}
