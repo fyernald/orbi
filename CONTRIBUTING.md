@@ -14,6 +14,8 @@ git config core.hooksPath .githooks
 
 ## Code style
 
+The full standard (formatting, lint rules, naming, structure, clean code and tests) is in [CODING_STANDARD.md](CODING_STANDARD.md).
+
 Prettier formats the code (settings in `.prettierrc`). Run `pnpm format` before you push, or install the recommended VS Code extensions to format on save. CI fails if a file is not formatted; `pnpm format:check` runs the same check locally.
 
 ESLint checks the rest (settings in `eslint.config.mjs`): the React hook rules, accessibility in JSX, and which package may import which (0001 rule 1). Run `pnpm lint` before you push; CI runs it too. The recommended ESLint extension shows the problems in VS Code as you type. When a rule is wrong for one line, turn it off for that line only and say why in a comment above it.
