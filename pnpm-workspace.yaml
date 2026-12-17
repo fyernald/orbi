@@ -27,3 +27,6 @@ overrides:
   # GHSA-238p-pmpm-9mq7: through rehype-katex and @streamdown/math. One copy for all,
   # so the stylesheet the client imports matches the classes the renderer writes.
   katex@<0.18.2: ^0.18.2
+  # GHSA-p4f5-76q4-ffq7: through @sentry/nextjs (@sentry/cloudflare) and vitest.
+  # Only the dev server was open to the network; the fix is in 8.3.7.
+  vite@>=8.3.0 <8.3.7: ^8.3.7
